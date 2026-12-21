@@ -9,10 +9,10 @@ Retail stores lose revenue when fast-selling products run out of stock, while sl
 - **dbt + DuckDB (`SQL`):** Transformed the cleaned dataset into a Star Schema (`fct_inventory_sales`, `dim_stores`, `dim_products`) inside `retail_dbt/models/marts/` and ran automated `dbt test` checks for uniqueness and null values.
 - **Power BI (`DAX`):** Linked the Star Schema tables, created custom DAX measures, and built a 1-page interactive dashboard (`retail-inventory-analytics.pbix`) tracking monthly revenue vs. stock-out trends, SKU trade-offs, category losses, and seasonal demand gaps.
 
-## Key Findings
-- Total revenue reached **₹194.72M**, with **₹320.34K** lost directly to stock-outs (**3.19%** stock-out rate) and **3.99M** unsold units across store-days (**37.52%** overstocked rate).
-- **Furniture (₹67K)** and **Clothing (₹66K)** saw the highest stock-out losses. At the SKU level, **P0019** and **P0007** had both high stock-out losses and high leftover stock, pointing to regional misallocation rather than pure under-ordering.
-- Customer demand peaked in **Spring (1,031K forecasted units)** and **Winter (1,025K units)**, making pre-spring and pre-winter replenishment cycles the best windows to tighten safety stock.
+## Key Findings & Recommendations
+- Across all stores, total sales reached **₹194.72M**, while empty shelves caused **₹320.34K** in lost sales (**3.19%** stock-out rate) and **3.99M** items sat unsold in storage (**37.52%** overstocked rate).
+- **Furniture (₹67K)** and **Clothing (₹66K)** lost the most money to empty shelves, while products like **P0019** and **P0007** frequently ran out of stock in some stores while piling up unsold in others. **Recommendation:** Move existing stock of P0019 and P0007 from slow stores to busy stores instead of ordering more, and cut back orders on slow-moving items like **P0017**.
+- Customer buying peaked in **Spring (1,031K units)** and **Winter (1,025K units)**. **Recommendation:** Restock popular items 3 to 4 weeks before Spring and Winter begin—cutting stock-outs by just **15%** recovers **₹48.05K** in lost sales (**₹16,065** in direct profit).
 
 ## Dashboard
 ![Power BI Dashboard](dashboard_overview.png)
